@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="EnglishQuest - Platform game pembelajaran bahasa Inggris yang seru dan interaktif untuk semua usia." />
+  <meta name="keywords" content="belajar bahasa Inggris, game edukasi, english learning, kosa kata, grammar" />
+  <title>EnglishQuest 🎮 Belajar Bahasa Inggris Seru</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sky: #0ea5e9; --sky-dark: #0284c7;
+      --lime: #84cc16; --lime-dark: #65a30d;
+      --amber: #f59e0b; --rose: #f43f5e;
+      --violet: #8b5cf6; --teal: #14b8a6;
+      --navy: #0f172a; --card-bg: #1e3a5f;
+      --white: #f8fafc; --gray: #94a3b8;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Nunito',sans-serif; background:var(--navy); color:var(--white); overflow-x:hidden; }
+
+    /* STARS */
+    .stars { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+    .star { position:absolute; border-radius:50%; background:#fff; opacity:0; animation:twinkle var(--d,3s) var(--delay,0s) infinite; }
+    @keyframes twinkle { 0%,100%{opacity:0;transform:scale(1)} 50%{opacity:var(--op,0.8);transform:scale(1.3)} }
+
+    /* NAV */
+    nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; justify-content:space-between; align-items:center; padding:1rem 2rem; background:rgba(15,23,42,0.9); backdrop-filter:blur(12px); border-bottom:1px solid rgba(14,165,233,0.2); }
+    .logo { font-family:'Fredoka One',cursive; font-size:1.7rem; color:var(--sky); text-decoration:none; display:flex; align-items:center; gap:.5rem; }
+    .logo span { color:var(--lime); }
+    .nav-links { display:flex; gap:.5rem; list-style:none; }
+    .nav-links a { text-decoration:none; color:var(--gray); font-weight:700; font-size:.9rem; padding:.45rem 1rem; border-radius:99px; transition:all .2s; }
+    .nav-links a:hover { color:var(--white); background:rgba(14,165,233,0.15); }
+    .btn-nav { background:var(--lime)!important; color:var(--navy)!important; border-radius:99px; font-weight:800!important; }
+
+    /* HERO */
+    .hero { position:relative; z-index:1; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:6rem 2rem 4rem; }
+    .hero-badge { display:inline-flex; align-items:center; gap:.5rem; background:rgba(132,204,22,0.12); border:1px solid rgba(132,204,22,0.3); color:var(--lime); font-size:.82rem; font-weight:800; padding:.4rem 1.1rem; border-radius:99px; letter-spacing:1px; text-transform:uppercase; margin-bottom:1.5rem; animation:fadeDown .7s ease both; }
+    .hero h1 { font-family:'Fredoka One',cursive; font-size:clamp(2.8rem,7vw,5.5rem); line-height:1.1; margin-bottom:1.2rem; animation:fadeDown .8s .1s ease both; }
+    .hero h1 .accent { color:var(--sky); }
+    .hero h1 .accent2 { color:var(--lime); }
+    .hero p { font-size:clamp(1rem,2.5vw,1.2rem); color:var(--gray); max-width:600px; line-height:1.7; margin-bottom:2.5rem; animation:fadeDown .8s .2s ease both; }
+    .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; animation:fadeDown .8s .3s ease both; }
+    .hero-stats { display:flex; gap:2.5rem; margin-top:4rem; animation:fadeDown .8s .4s ease both; }
+    .stat { text-align:center; }
+    .stat-num { font-family:'Fredoka One',cursive; font-size:2rem; color:var(--sky); }
+    .stat-label { font-size:.82rem; color:var(--gray); font-weight:700; }
+    .float-emoji { position:absolute; font-size:2.5rem; animation:floatY 4s ease-in-out infinite; pointer-events:none; user-select:none; }
+    @keyframes floatY { 0%,100%{transform:translateY(0) rotate(-5deg)} 50%{transform:translateY(-18px) rotate(5deg)} }
+
+    /* BUTTONS */
+    .btn-primary { background:linear-gradient(135deg,var(--sky),var(--sky-dark)); color:#fff; border:none; padding:.9rem 2.2rem; border-radius:99px; font-family:'Nunito',sans-serif; font-size:1rem; font-weight:800; cursor:pointer; box-shadow:0 6px 24px rgba(14,165,233,0.4); transition:transform .2s,box-shadow .2s; text-decoration:none; display:inline-block; }
+    .btn-primary:hover { transform:translateY(-3px); box-shadow:0 10px 30px rgba(14,165,233,0.5); }
+    .btn-outline { background:transparent; color:var(--white); border:2px solid rgba(248,250,252,0.25); padding:.9rem 2.2rem; border-radius:99px; font-family:'Nunito',sans-serif; font-size:1rem; font-weight:800; cursor:pointer; transition:border-color .2s,background .2s; text-decoration:none; display:inline-block; }
+    .btn-outline:hover { border-color:var(--sky); background:rgba(14,165,233,0.1); }
+
+    /* SECTIONS */
+    section { position:relative; z-index:1; }
+    .section-label { font-size:.78rem; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--amber); margin-bottom:.8rem; }
+    .section-title { font-family:'Fredoka One',cursive; font-size:clamp(2rem,4vw,3rem); line-height:1.2; margin-bottom:1rem; }
+    .section-sub { color:var(--gray); font-size:1.05rem; line-height:1.7; max-width:580px; margin:0 auto; }
+    .section-head { text-align:center; margin-bottom:3rem; }
+
+    /* GAMES GRID */
+    #games { padding:6rem 2rem; background:linear-gradient(180deg,var(--navy) 0%,#0c1a30 100%); }
+    .games-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:1.5rem; max-width:1100px; margin:0 auto; }
+    .game-card { background:var(--card-bg); border:1px solid rgba(14,165,233,0.15); border-radius:20px; padding:2rem; cursor:pointer; transition:transform .25s,box-shadow .25s,border-color .25s; position:relative; overflow:hidden; }
+    .game-card::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,transparent 60%,rgba(14,165,233,0.07)); pointer-events:none; }
+    .game-card:hover { transform:translateY(-6px); box-shadow:0 16px 40px rgba(14,165,233,0.2); border-color:rgba(14,165,233,0.4); }
+    .card-icon { width:60px; height:60px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:1.8rem; margin-bottom:1.2rem; }
+    .card-level { font-size:.72rem; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; padding:.25rem .7rem; border-radius:99px; display:inline-block; margin-bottom:.8rem; }
+    .game-card h3 { font-family:'Fredoka One',cursive; font-size:1.4rem; margin-bottom:.5rem; }
+    .game-card p { color:var(--gray); font-size:.9rem; line-height:1.6; margin-bottom:1.2rem; }
+    .card-meta { display:flex; gap:1rem; font-size:.8rem; color:var(--gray); font-weight:700; }
+    .play-btn { display:inline-block; margin-top:.5rem; background:linear-gradient(135deg,var(--sky),var(--violet)); color:#fff; border:none; padding:.6rem 1.4rem; border-radius:99px; font-family:'Nunito',sans-serif; font-size:.88rem; font-weight:800; cursor:pointer; transition:transform .15s; }
+    .play-btn:hover { transform:scale(1.05); }
+
+    /* MODAL OVERLAY */
+    .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:200; align-items:center; justify-content:center; padding:1rem; }
+    .modal-overlay.active { display:flex; }
+    .modal-box { background:#0f2744; border:1px solid rgba(14,165,233,0.25); border-radius:24px; width:100%; max-width:640px; max-height:90vh; overflow-y:auto; box-shadow:0 24px 60px rgba(0,0,0,0.5); animation:popIn .3s ease; }
+    @keyframes popIn { from{opacity:0;transform:scale(.9)} to{opacity:1;transform:scale(1)} }
+    .modal-header { display:flex; justify-content:space-between; align-items:center; padding:1.2rem 1.5rem; border-bottom:1px solid rgba(14,165,233,0.15); background:rgba(14,165,233,0.08); }
+    .modal-header h3 { font-family:'Fredoka One',cursive; font-size:1.2rem; color:var(--sky); }
+    .close-btn { background:rgba(255,255,255,0.1); border:none; color:var(--white); width:32px; height:32px; border-radius:50%; font-size:1.1rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .2s; }
+    .close-btn:hover { background:rgba(244,63,94,0.3); }
+    .modal-body { padding:1.8rem; }
+
+    /* GAME UI SHARED */
+    .g-progress { height:8px; background:rgba(255,255,255,0.1); border-radius:99px; overflow:hidden; margin-bottom:1.5rem; }
+    .g-progress-fill { height:100%; background:linear-gradient(90deg,var(--sky),var(--lime)); border-radius:99px; transition:width .5s; }
+    .g-score { font-family:'Fredoka One',cursive; font-size:1rem; color:var(--amber); }
+    .g-toprow { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; }
+    .g-qnum { font-size:.75rem; font-weight:800; color:var(--gray); letter-spacing:1px; text-transform:uppercase; }
+    .g-question { font-family:'Fredoka One',cursive; font-size:clamp(1.2rem,3vw,1.6rem); line-height:1.3; margin-bottom:1.5rem; min-height:60px; }
+    .g-options { display:grid; grid-template-columns:1fr 1fr; gap:.7rem; margin-bottom:1rem; }
+    .g-opt { background:rgba(255,255,255,0.05); border:2px solid rgba(255,255,255,0.1); color:var(--white); padding:.85rem; border-radius:14px; font-family:'Nunito',sans-serif; font-size:.92rem; font-weight:700; cursor:pointer; transition:all .2s; text-align:center; }
+    .g-opt:hover { border-color:var(--sky); background:rgba(14,165,233,0.12); }
+    .g-opt.correct { border-color:var(--lime); background:rgba(132,204,22,0.2); color:var(--lime); }
+    .g-opt.wrong { border-color:var(--rose); background:rgba(244,63,94,0.15); color:var(--rose); }
+    .g-opt:disabled { cursor:default; }
+    .g-feedback { text-align:center; font-size:.95rem; font-weight:800; min-height:1.4rem; margin-bottom:.8rem; }
+    .g-next { width:100%; background:linear-gradient(135deg,var(--sky),var(--violet)); color:#fff; border:none; padding:.9rem; border-radius:14px; font-family:'Fredoka One',cursive; font-size:1.05rem; cursor:pointer; display:none; margin-top:.5rem; transition:opacity .2s; }
+    .g-next:hover { opacity:.9; }
+    .g-result { display:none; text-align:center; padding:.5rem 0; }
+    .g-result .big-e { font-size:4rem; display:block; margin-bottom:.8rem; }
+    .g-result h2 { font-family:'Fredoka One',cursive; font-size:1.8rem; margin-bottom:.4rem; }
+    .g-result p { color:var(--gray); margin-bottom:1rem; font-size:.9rem; }
+    .g-result-score { font-family:'Fredoka One',cursive; font-size:3rem; color:var(--amber); margin-bottom:1rem; }
+    .g-replay { background:var(--lime); color:var(--navy); border:none; padding:.8rem 2rem; border-radius:99px; font-family:'Fredoka One',cursive; font-size:1rem; cursor:pointer; transition:transform .2s; }
+    .g-replay:hover { transform:scale(1.05); }
+
+    /* WORD MATCH */
+    .wm-grid { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; }
+    .wm-card { background:rgba(255,255,255,0.05); border:2px solid rgba(255,255,255,0.1); border-radius:12px; padding:.8rem; text-align:center; cursor:pointer; font-weight:700; font-size:.9rem; transition:all .2s; min-height:52px; display:flex; align-items:center; justify-content:center; }
+    .wm-card:hover { border-color:var(--sky); background:rgba(14,165,233,0.1); }
+    .wm-card.selected { border-color:var(--amber); background:rgba(245,158,11,0.15); color:var(--amber); }
+    .wm-card.matched { border-color:var(--lime); background:rgba(132,204,22,0.15); color:var(--lime); cursor:default; opacity:.7; }
+    .wm-card.wrong-flash { border-color:var(--rose); background:rgba(244,63,94,0.15); }
+
+    /* FILL BLANK */
+    .fb-sentence { font-family:'Fredoka One',cursive; font-size:1.3rem; line-height:1.8; margin-bottom:1.5rem; text-align:center; }
+    .fb-blank { display:inline-block; border-bottom:3px solid var(--sky); min-width:80px; padding:0 8px; color:var(--sky); font-family:'Fredoka One',cursive; }
+
+    /* LISTEN TYPE */
+    .lt-audio-btn { display:block; width:100%; background:rgba(139,92,246,0.15); border:2px solid rgba(139,92,246,0.3); color:var(--violet); padding:1.2rem; border-radius:16px; font-family:'Fredoka One',cursive; font-size:1.1rem; cursor:pointer; margin-bottom:1.2rem; transition:all .2s; text-align:center; }
+    .lt-audio-btn:hover { background:rgba(139,92,246,0.25); }
+    .lt-input { width:100%; background:rgba(255,255,255,0.05); border:2px solid rgba(255,255,255,0.15); color:var(--white); padding:.9rem 1rem; border-radius:12px; font-family:'Nunito',sans-serif; font-size:1rem; font-weight:700; margin-bottom:1rem; outline:none; transition:border-color .2s; }
+    .lt-input:focus { border-color:var(--violet); }
+    .lt-submit { width:100%; background:linear-gradient(135deg,var(--violet),var(--sky)); color:#fff; border:none; padding:.9rem; border-radius:12px; font-family:'Fredoka One',cursive; font-size:1.05rem; cursor:pointer; transition:opacity .2s; }
+    .lt-submit:hover { opacity:.9; }
+
+    /* STORY BUILDER */
+    .sb-instructions { color:var(--gray); font-size:.85rem; margin-bottom:1rem; text-align:center; }
+    .sb-drop-zone { min-height:60px; background:rgba(20,184,166,0.08); border:2px dashed rgba(20,184,166,0.3); border-radius:12px; padding:.8rem; margin-bottom:1rem; display:flex; flex-wrap:wrap; gap:.5rem; align-items:flex-start; }
+    .sb-words { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1rem; }
+    .sb-word { background:rgba(255,255,255,0.08); border:2px solid rgba(255,255,255,0.15); color:var(--white); padding:.45rem .9rem; border-radius:99px; font-weight:700; font-size:.88rem; cursor:pointer; transition:all .2s; user-select:none; }
+    .sb-word:hover { border-color:var(--teal); background:rgba(20,184,166,0.15); }
+    .sb-word.used { opacity:.3; cursor:default; pointer-events:none; }
+    .sb-placed { background:rgba(20,184,166,0.15); border:2px solid rgba(20,184,166,0.4); color:var(--teal); padding:.45rem .9rem; border-radius:99px; font-weight:700; font-size:.88rem; cursor:pointer; transition:all .2s; }
+    .sb-placed:hover { background:rgba(244,63,94,0.15); border-color:var(--rose); color:var(--rose); }
+    .sb-check { width:100%; background:linear-gradient(135deg,var(--teal),var(--sky)); color:#fff; border:none; padding:.9rem; border-radius:12px; font-family:'Fredoka One',cursive; font-size:1.05rem; cursor:pointer; margin-bottom:.8rem; }
+
+    /* SPEED QUIZ */
+    .sq-timer { font-family:'Fredoka One',cursive; font-size:3rem; color:var(--rose); text-align:center; margin-bottom:.5rem; }
+    .sq-timer.warning { animation:pulse .5s infinite; }
+    @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
+    .sq-correct { color:var(--lime); font-family:'Fredoka One',cursive; font-size:1rem; text-align:center; margin-bottom:.5rem; }
+    .sq-start { width:100%; background:linear-gradient(135deg,var(--rose),var(--amber)); color:#fff; border:none; padding:1.2rem; border-radius:14px; font-family:'Fredoka One',cursive; font-size:1.2rem; cursor:pointer; }
+
+    /* CONVERSATION */
+    .cv-chat { background:rgba(0,0,0,0.2); border-radius:16px; padding:1rem; max-height:280px; overflow-y:auto; margin-bottom:1rem; display:flex; flex-direction:column; gap:.7rem; }
+    .cv-msg { padding:.7rem 1rem; border-radius:12px; font-size:.9rem; line-height:1.5; max-width:85%; }
+    .cv-msg.bot { background:rgba(14,165,233,0.15); border:1px solid rgba(14,165,233,0.2); align-self:flex-start; }
+    .cv-msg.user { background:rgba(132,204,22,0.15); border:1px solid rgba(132,204,22,0.2); align-self:flex-end; text-align:right; }
+    .cv-options { display:flex; flex-direction:column; gap:.5rem; }
+    .cv-choice { background:rgba(255,255,255,0.05); border:2px solid rgba(255,255,255,0.1); color:var(--white); padding:.7rem 1rem; border-radius:12px; font-family:'Nunito',sans-serif; font-size:.88rem; font-weight:700; cursor:pointer; text-align:left; transition:all .2s; }
+    .cv-choice:hover { border-color:var(--lime); background:rgba(132,204,22,0.1); }
+    .cv-choice:disabled { opacity:.4; cursor:default; }
+    .cv-score-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:.8rem; }
+
+    /* FEATURES */
+    #fitur { padding:6rem 2rem; background:linear-gradient(180deg,#0c1a30,var(--navy)); }
+    .features-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.5rem; max-width:1000px; margin:0 auto; }
+    .feature-card { text-align:center; padding:2rem 1.5rem; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:20px; transition:transform .2s; }
+    .feature-card:hover { transform:translateY(-4px); }
+    .feature-icon { font-size:2.8rem; margin-bottom:1rem; display:block; }
+    .feature-card h4 { font-family:'Fredoka One',cursive; font-size:1.15rem; margin-bottom:.5rem; }
+    .feature-card p { color:var(--gray); font-size:.88rem; line-height:1.6; }
+
+    /* LEADERBOARD */
+    #leaderboard { padding:6rem 2rem; background:#0c1a30; }
+    .leaderboard-table { max-width:600px; margin:0 auto; background:var(--card-bg); border:1px solid rgba(14,165,233,0.2); border-radius:20px; overflow:hidden; }
+    .lb-header { background:rgba(14,165,233,0.12); padding:1rem 1.5rem; display:grid; grid-template-columns:50px 1fr 80px; font-size:.78rem; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:var(--gray); }
+    .lb-row { padding:1rem 1.5rem; display:grid; grid-template-columns:50px 1fr 80px; align-items:center; border-top:1px solid rgba(255,255,255,0.05); }
+    .lb-rank { font-family:'Fredoka One',cursive; font-size:1.2rem; }
+    .lb-user { display:flex; align-items:center; gap:.7rem; }
+    .lb-avatar { width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.9rem; font-weight:800; color:#fff; }
+    .lb-name { font-weight:700; font-size:.95rem; }
+    .lb-score { font-family:'Fredoka One',cursive; font-size:1.05rem; color:var(--amber); }
+
+    /* CTA */
+    #cta { padding:7rem 2rem; text-align:center; background:var(--navy); position:relative; overflow:hidden; }
+    #cta::before { content:''; position:absolute; width:600px; height:600px; border-radius:50%; background:radial-gradient(circle,rgba(14,165,233,0.08) 0%,transparent 70%); top:50%; left:50%; transform:translate(-50%,-50%); pointer-events:none; }
+    #cta h2 { font-family:'Fredoka One',cursive; font-size:clamp(2rem,5vw,3.5rem); margin-bottom:1rem; }
+    #cta p { color:var(--gray); font-size:1.05rem; max-width:500px; margin:0 auto 2.5rem; line-height:1.7; }
+
+    /* FOOTER */
+    footer { background:rgba(0,0,0,0.4); border-top:1px solid rgba(255,255,255,0.06); padding:2.5rem 2rem; text-align:center; z-index:1; position:relative; }
+    footer p { color:var(--gray); font-size:.85rem; }
+    footer a { color:var(--sky); text-decoration:none; }
+
+    /* ANIMATIONS */
+    @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+    .reveal { opacity:0; transform:translateY(30px); transition:opacity .6s ease,transform .6s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    @media(max-width:640px){
+      .nav-links{display:none}
+      .g-options{grid-template-columns:1fr}
+      .wm-grid{grid-template-columns:1fr 1fr}
+      .float-emoji{display:none}
+    }
+  </style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">🎮 English<span>Quest</span></a>
+  <ul class="nav-links">
+    <li><a href="#games">Games</a></li>
+    <li><a href="#fitur">Fitur</a></li>
+    <li><a href="#leaderboard">Leaderboard</a></li>
+    <li><a href="#games" class="btn-nav">Mulai Gratis →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="float-emoji" style="top:15%;left:8%;animation-delay:0s">📚</div>
+  <div class="float-emoji" style="top:20%;right:10%;animation-delay:.8s">🏆</div>
+  <div class="float-emoji" style="bottom:20%;left:12%;animation-delay:1.5s">⭐</div>
+  <div class="float-emoji" style="bottom:25%;right:8%;animation-delay:.4s">🎯</div>
+  <div class="hero-badge">🌟 Platform Belajar #1 di Indonesia</div>
+  <h1>Belajar <span class="accent">Bahasa Inggris</span><br/>Sambil <span class="accent2">Bermain!</span></h1>
+  <p>Kuasai kosa kata, grammar, dan percakapan bahasa Inggris melalui 6 game seru yang bisa langsung dimainkan!</p>
+  <div class="hero-btns">
+    <a href="#games" class="btn-primary">🎮 Mulai Bermain Gratis</a>
+    <a href="#fitur" class="btn-outline">Lihat Fitur</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">6</div><div class="stat-label">Game Seru</div></div>
+    <div class="stat"><div class="stat-num">200+</div><div class="stat-label">Soal Latihan</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Gratis</div></div>
+  </div>
+</section>
+
+<!-- GAMES -->
+<section id="games">
+  <div class="section-head reveal">
+    <div class="section-label">📦 Koleksi Game</div>
+    <h2 class="section-title">Pilih Game & Langsung Main!</h2>
+    <p class="section-sub">Klik tombol "Main Sekarang" pada game manapun dan langsung mulai belajar!</p>
+  </div>
+  <div class="games-grid">
+    <div class="game-card reveal">
+      <div class="card-icon" style="background:rgba(14,165,233,0.15)">📖</div>
+      <div class="card-level" style="background:rgba(132,204,22,0.15);color:var(--lime)">Pemula</div>
+      <h3>Word Match</h3>
+      <p>Cocokkan kata bahasa Inggris dengan terjemahannya. Latih kosa kata harian!</p>
+      <div class="card-meta"><span>⏱ 5 menit</span><span>💎 100 poin</span></div>
+      <button class="play-btn" onclick="openGame('wordmatch')">▶ Main Sekarang</button>
+    </div>
+    <div class="game-card reveal" style="transition-delay:.1s">
+      <div class="card-icon" style="background:rgba(245,158,11,0.15)">🔤</div>
+      <div class="card-level" style="background:rgba(14,165,233,0.15);color:var(--sky)">Menengah</div>
+      <h3>Fill the Blank</h3>
+      <p>Lengkapi kalimat dengan kata yang tepat. Tingkatkan kemampuan grammar!</p>
+      <div class="card-meta"><span>⏱ 8 menit</span><span>💎 200 poin</span></div>
+      <button class="play-btn" onclick="openGame('fillblank')">▶ Main Sekarang</button>
+    </div>
+    <div class="game-card reveal" style="transition-delay:.15s">
+      <div class="card-icon" style="background:rgba(139,92,246,0.15)">🎧</div>
+      <div class="card-level" style="background:rgba(245,158,11,0.15);color:var(--amber)">Menengah</div>
+      <h3>Listen & Type</h3>
+      <p>Lihat kata bahasa Inggris, dengarkan pengucapannya dan ketik ulang dengan benar!</p>
+      <div class="card-meta"><span>⏱ 10 menit</span><span>💎 250 poin</span></div>
+      <button class="play-btn" onclick="openGame('listentype')">▶ Main Sekarang</button>
+    </div>
+    <div class="game-card reveal" style="transition-delay:.2s">
+      <div class="card-icon" style="background:rgba(20,184,166,0.15)">💬</div>
+      <div class="card-level" style="background:rgba(139,92,246,0.15);color:var(--violet)">Lanjutan</div>
+      <h3>Story Builder</h3>
+      <p>Susun kata-kata menjadi kalimat yang benar. Latih struktur kalimat bahasa Inggris!</p>
+      <div class="card-meta"><span>⏱ 12 menit</span><span>💎 300 poin</span></div>
+      <button class="play-btn" onclick="openGame('storybuilder')">▶ Main Sekarang</button>
+    </div>
+    <div class="game-card reveal" style="transition-delay:.25s">
+      <div class="card-icon" style="background:rgba(244,63,94,0.15)">⚡</div>
+      <div class="card-level" style="background:rgba(20,184,166,0.15);color:var(--teal)">Semua Level</div>
+      <h3>Speed Quiz</h3>
+      <p>Jawab sebanyak mungkin soal dalam 60 detik! Uji kecepatan dan penguasaan kosakatamu.</p>
+      <div class="card-meta"><span>⏱ 1 menit</span><span>💎 150 poin</span></div>
+      <button class="play-btn" onclick="openGame('speedquiz')">▶ Main Sekarang</button>
+    </div>
+    <div class="game-card reveal" style="transition-delay:.3s">
+      <div class="card-icon" style="background:rgba(132,204,22,0.15)">🗣️</div>
+      <div class="card-level" style="background:rgba(244,63,94,0.15);color:var(--rose)">Mahir</div>
+      <h3>Conversation Sim</h3>
+      <p>Berlatih percakapan bahasa Inggris nyata. Bangun kepercayaan diri berbicara!</p>
+      <div class="card-meta"><span>⏱ 15 menit</span><span>💎 400 poin</span></div>
+      <button class="play-btn" onclick="openGame('conversation')">▶ Main Sekarang</button>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-box" id="modal-box">
+    <div class="modal-header">
+      <h3 id="modal-title">Game</h3>
+      <button class="close-btn" onclick="closeGame()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="fitur">
+  <div class="section-head reveal">
+    <div class="section-label">✨ Keunggulan</div>
+    <h2 class="section-title">Kenapa Pilih EnglishQuest?</h2>
+    <p class="section-sub">Kami merancang pengalaman belajar yang efektif dan menyenangkan.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card reveal"><span class="feature-icon">🎯</span><h4>Belajar Adaptif</h4><p>Tingkat kesulitan menyesuaikan kemampuanmu secara otomatis.</p></div>
+    <div class="feature-card reveal" style="transition-delay:.1s"><span class="feature-icon">🏆</span><h4>Sistem Reward</h4><p>Kumpulkan poin dan badge menarik setiap menyelesaikan tantangan.</p></div>
+    <div class="feature-card reveal" style="transition-delay:.15s"><span class="feature-icon">📊</span><h4>Pantau Progress</h4><p>Lihat perkembangan belajarmu setiap hari dan minggu.</p></div>
+    <div class="feature-card reveal" style="transition-delay:.2s"><span class="feature-icon">👥</span><h4>Belajar Bersama</h4><p>Tantang teman dan bergabung dalam kompetisi seru!</p></div>
+    <div class="feature-card reveal" style="transition-delay:.25s"><span class="feature-icon">📱</span><h4>Multi Platform</h4><p>Bisa diakses di Chrome, Safari, Firefox, HP maupun komputer.</p></div>
+    <div class="feature-card reveal" style="transition-delay:.3s"><span class="feature-icon">🔔</span><h4>6 Game Lengkap</h4><p>Semua game bisa langsung dimainkan tanpa install apapun!</p></div>
+  </div>
+</section>
+
+
+
+<!-- CTA -->
+<section id="cta">
+  <div class="reveal">
+    <h2>Siap Jadi Jago <span style="color:var(--sky)">Bahasa Inggris?</span></h2>
+    <p>Semua game gratis, langsung bisa dimainkan tanpa daftar!</p>
+    <a href="#games" class="btn-primary" style="font-size:1.1rem;padding:1rem 2.8rem">🚀 Main Sekarang — Gratis!</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 <strong style="color:var(--sky)">EnglishQuest</strong> · Platform Pembelajaran Bahasa Inggris Interaktif · Dibuat dengan ❤️ di Indonesia</p>
+  <p style="margin-top:.5rem;font-size:.8rem"><a href="#">Syarat & Ketentuan</a> · <a href="#">Kebijakan Privasi</a> · <a href="#">Kontak Kami</a></p>
+</footer>
+
+<script>
+// STARS
+(function(){
+  const c=document.getElementById('stars');
+  for(let i=0;i<100;i++){
+    const s=document.createElement('div');s.className='star';
+    const sz=Math.random()*3+1;
+    s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${2+Math.random()*4}s;--delay:${Math.random()*5}s;--op:${0.4+Math.random()*0.6}`;
+    c.appendChild(s);
+  }
+})();
+
+// REVEAL
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:.12});
+reveals.forEach(el=>obs.observe(el));
+
+// ── GAME DATA ──
+const wordMatchData = [
+  {en:'Happy',id:'Bahagia'},{en:'Book',id:'Buku'},{en:'Cat',id:'Kucing'},
+  {en:'Run',id:'Berlari'},{en:'Beautiful',id:'Cantik'},{en:'Eat',id:'Makan'},
+  {en:'Water',id:'Air'},{en:'Friend',id:'Teman'}
+];
+
+const fillBlankData = [
+  {sentence:'She ___ to school every day.',opts:['go','goes','went','going'],ans:1,hint:'She (dia perempuan) → pakai "goes"'},
+  {sentence:'They ___ playing football right now.',opts:['is','am','are','was'],ans:2,hint:'"They" selalu pakai "are"'},
+  {sentence:'I ___ a student.',opts:['is','are','am','be'],ans:2,hint:'"I" selalu pakai "am"'},
+  {sentence:'He ___ his homework yesterday.',opts:['do','does','did','done'],ans:2,hint:'Yesterday = masa lalu, pakai "did"'},
+  {sentence:'We ___ good friends.',opts:['is','am','are','was'],ans:2,hint:'"We" pakai "are"'},
+  {sentence:'The cat ___ on the table.',opts:['sit','sits','sitting','sat'],ans:1,hint:'"The cat" (tunggal) pakai "sits"'},
+  {sentence:'___ you like ice cream?',opts:['Do','Does','Did','Are'],ans:0,hint:'"You" pakai "Do"'},
+  {sentence:'She ___ a beautiful dress today.',opts:['wear','wears','wore','wearing'],ans:1,hint:'Present tense, she → "wears"'},
+];
+
+const listenTypeData = [
+  {word:'Apple',hint:'Buah berwarna merah atau hijau',emoji:'🍎'},
+  {word:'Elephant',hint:'Hewan besar berbelalai panjang',emoji:'🐘'},
+  {word:'Beautiful',hint:'Artinya cantik atau indah',emoji:'✨'},
+  {word:'Rainbow',hint:'Muncul setelah hujan, berwarna-warni',emoji:'🌈'},
+  {word:'Butterfly',hint:'Serangga bersayap indah',emoji:'🦋'},
+  {word:'Chocolate',hint:'Makanan manis cokelat',emoji:'🍫'},
+  {word:'Strawberry',hint:'Buah merah berbentuk hati kecil',emoji:'🍓'},
+  {word:'Computer',hint:'Alat elektronik untuk bekerja',emoji:'💻'},
+];
+
+const storyBuilderData = [
+  {words:['She','goes','to','school','every','day'],correct:'She goes to school every day'},
+  {words:['I','love','eating','pizza','and','pasta'],correct:'I love eating pizza and pasta'},
+  {words:['The','cat','is','sleeping','on','the','sofa'],correct:'The cat is sleeping on the sofa'},
+  {words:['We','are','playing','football','in','the','park'],correct:'We are playing football in the park'},
+  {words:['He','studies','English','every','morning'],correct:'He studies English every morning'},
+  {words:['They','are','watching','a','movie','together'],correct:'They are watching a movie together'},
+];
+
+const speedQuizData = [
+  {q:'Arti "Happy"?',opts:['Sedih','Bahagia','Marah','Lelah'],ans:1},
+  {q:'Arti "Book"?',opts:['Pena','Tas','Buku','Meja'],ans:2},
+  {q:'"She ___ a student."',opts:['is','am','are','be'],ans:0},
+  {q:'Arti "Beautiful"?',opts:['Jelek','Pintar','Cantik','Kuat'],ans:2},
+  {q:'Arti "Apple"?',opts:['Pisang','Apel','Mangga','Jeruk'],ans:1},
+  {q:'"They ___ happy."',opts:['is','am','are','was'],ans:2},
+  {q:'Arti "Run"?',opts:['Duduk','Tidur','Berlari','Makan'],ans:2},
+  {q:'Arti "Water"?',opts:['Api','Angin','Tanah','Air'],ans:3},
+  {q:'"I ___ a teacher."',opts:['is','am','are','be'],ans:1},
+  {q:'Arti "Friend"?',opts:['Musuh','Teman','Guru','Murid'],ans:1},
+  {q:'Arti "Cat"?',opts:['Anjing','Kelinci','Kucing','Ikan'],ans:2},
+  {q:'Arti "Eat"?',opts:['Tidur','Minum','Berlari','Makan'],ans:3},
+  {q:'"He ___ football."',opts:['play','plays','played','playing'],ans:1},
+  {q:'Arti "School"?',opts:['Rumah','Pasar','Sekolah','Toko'],ans:2},
+  {q:'Arti "Big"?',opts:['Kecil','Tinggi','Besar','Pendek'],ans:2},
+];
+
+const convData = [
+  {
+    bot:"Hi there! 👋 Welcome! How are you today?",
+    choices:[
+      {text:"I'm fine, thank you! And you?", score:3, reply:"Great to hear! I'm doing well too. What's your name?"},
+      {text:"Good.", score:1, reply:"Nice! Short and sweet. What's your name?"},
+      {text:"I don't know.", score:0, reply:"That's okay! Let me ask — what's your name?"},
+    ]
+  },
+  {
+    bot:"Nice to meet you! Where are you from?",
+    choices:[
+      {text:"I'm from Indonesia. It's a beautiful country!", score:3, reply:"Wow, Indonesia sounds amazing! 🌴 What do you like to do for fun?"},
+      {text:"Indonesia.", score:1, reply:"Cool! What do you like to do for fun?"},
+      {text:"I not know.", score:0, reply:"No worries! What do you like to do for fun?"},
+    ]
+  },
+  {
+    bot:"What do you like to do in your free time?",
+    choices:[
+      {text:"I enjoy reading books and playing games!", score:3, reply:"That sounds fun! 📚🎮 Do you have a favorite English word?"},
+      {text:"I like games.", score:1, reply:"Nice hobby! Do you have a favorite English word?"},
+      {text:"Nothing special.", score:0, reply:"Okay! Do you have a favorite English word?"},
+    ]
+  },
+  {
+    bot:"Interesting! How long have you been learning English?",
+    choices:[
+      {text:"I have been learning for about two years.", score:3, reply:"That's impressive! You're doing really well! 🌟"},
+      {text:"Two years.", score:1, reply:"Good progress! Keep it up! 🌟"},
+      {text:"I don't remember.", score:0, reply:"That's okay! The important thing is you keep learning! 🌟"},
+    ]
+  },
+];
+
+// ── MODAL SYSTEM ──
+function openGame(type) {
+  document.getElementById('modal-overlay').classList.add('active');
+  document.body.style.overflow='hidden';
+  const titles={wordmatch:'📖 Word Match',fillblank:'🔤 Fill the Blank',listentype:'🎧 Listen & Type',storybuilder:'💬 Story Builder',speedquiz:'⚡ Speed Quiz',conversation:'🗣️ Conversation Sim'};
+  document.getElementById('modal-title').textContent=titles[type];
+  const body=document.getElementById('modal-body');
+  if(type==='wordmatch') initWordMatch(body);
+  else if(type==='fillblank') initFillBlank(body);
+  else if(type==='listentype') initListenType(body);
+  else if(type==='storybuilder') initStoryBuilder(body);
+  else if(type==='speedquiz') initSpeedQuiz(body);
+  else if(type==='conversation') initConversation(body);
+}
+function closeGame(){
+  document.getElementById('modal-overlay').classList.remove('active');
+  document.body.style.overflow='';
+  if(window._sqInterval) clearInterval(window._sqInterval);
+}
+document.getElementById('modal-overlay').addEventListener('click',function(e){if(e.target===this)closeGame();});
+
+// ── RESULT HTML ──
+function resultHTML(emoji,title,desc,scoreText,replayFn){
+  return `<div class="g-result" style="display:block">
+    <span class="big-e">${emoji}</span>
+    <h2>${title}</h2><p>${desc}</p>
+    <div class="g-result-score">${scoreText}</div>
+    <button class="g-replay" onclick="${replayFn}">🔄 Main Lagi</button>
+  </div>`;
+}
+function getResultEmoji(pct){
+  if(pct>=0.9)return{e:'🏆',t:'Sempurna!',d:'Luar biasa! Kemampuanmu sangat hebat!'};
+  if(pct>=0.7)return{e:'🎉',t:'Bagus Sekali!',d:'Hampir sempurna! Terus berlatih!'};
+  if(pct>=0.5)return{e:'👍',t:'Cukup Baik!',d:'Latihan lagi untuk hasil lebih baik!'};
+  return{e:'💪',t:'Jangan Menyerah!',d:'Terus semangat belajar ya!'};
+}
+
+// ══════════════════════════════════
+// 1. WORD MATCH
+// ══════════════════════════════════
+function initWordMatch(body){
+  const pairs=wordMatchData.sort(()=>Math.random()-.5).slice(0,6);
+  let matched=0,selected=null,score=0,total=pairs.length;
+  const enWords=pairs.map(p=>({word:p.en,type:'en',pair:p.id})).sort(()=>Math.random()-.5);
+  const idWords=pairs.map(p=>({word:p.id,type:'id',pair:p.en})).sort(()=>Math.random()-.5);
+
+  function render(){
+    body.innerHTML=`
+      <div style="margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center">
+        <div style="font-size:.8rem;color:var(--gray);font-weight:800">Cocokkan kata dengan artinya!</div>
+        <div class="g-score">✅ ${matched}/${total}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1.5rem">
+        <div style="font-size:.75rem;font-weight:800;color:var(--sky);letter-spacing:1px;text-transform:uppercase;margin-bottom:.3rem;text-align:center">🇬🇧 English</div>
+        <div style="font-size:.75rem;font-weight:800;color:var(--lime);letter-spacing:1px;text-transform:uppercase;margin-bottom:.3rem;text-align:center">🇮🇩 Indonesia</div>
+        ${enWords.map(w=>`<div class="wm-card ${getWMClass(w)}" id="en-${w.word}" onclick="wmClick('en','${w.word}','${w.pair}')">${w.word}</div>`).join('')}
+        ${idWords.map(w=>`<div class="wm-card ${getWMClass(w)}" id="id-${w.word}" onclick="wmClick('id','${w.word}','${w.pair}')">${w.word}</div>`).join('')}
+      </div>
+      <div class="g-feedback" id="wm-fb" style="margin-top:1rem"></div>`;
+  }
+
+  const matchedPairs=new Set();
+  window._wmSelected=null;
+
+  function getWMClass(w){ return matchedPairs.has(w.word)?'matched':''; }
+
+  window.wmClick=function(type,word,pair){
+    const el=document.getElementById(`${type}-${word}`);
+    if(el.classList.contains('matched'))return;
+    const fb=document.getElementById('wm-fb');
+
+    if(!window._wmSelected){
+      if(window._wmPrev){ window._wmPrev.classList.remove('selected'); }
+      el.classList.add('selected');
+      window._wmSelected={type,word,pair,el};
+      window._wmPrev=el;
+    } else {
+      const prev=window._wmSelected;
+      if(prev.type===type){el.classList.add('selected');window._wmPrev=el;window._wmSelected={type,word,pair,el};return;}
+      const isMatch=(prev.pair===word && pair===prev.word);
+      if(isMatch){
+        prev.el.classList.remove('selected');prev.el.classList.add('matched');
+        el.classList.add('matched');
+        matchedPairs.add(prev.word);matchedPairs.add(word);
+        fb.textContent='✅ Cocok! Bagus!';fb.style.color='var(--lime)';
+        matched++;score+=100;
+        window._wmSelected=null;window._wmPrev=null;
+        if(matched===total){
+          setTimeout(()=>{
+            const r=getResultEmoji(1);
+            body.innerHTML=resultHTML(r.e,r.t,r.d,`${score} Poin`,"initWordMatch(document.getElementById('modal-body'))");
+          },600);
+        }
+      } else {
+        prev.el.classList.add('wrong-flash');el.classList.add('wrong-flash');
+        fb.textContent='❌ Belum cocok, coba lagi!';fb.style.color='var(--rose)';
+        setTimeout(()=>{prev.el.classList.remove('selected','wrong-flash');el.classList.remove('selected','wrong-flash');},700);
+        window._wmSelected=null;window._wmPrev=null;
+      }
+    }
+  };
+  render();
+}
+
+// ══════════════════════════════════
+// 2. FILL THE BLANK
+// ══════════════════════════════════
+function initFillBlank(body){
+  let cur=0,score=0,answered=false;
+  const qs=fillBlankData.sort(()=>Math.random()-.5);
+
+  function render(){
+    const q=qs[cur];
+    const parts=q.sentence.split('___');
+    body.innerHTML=`
+      <div class="g-toprow"><div class="g-qnum">Soal ${cur+1}/${qs.length}</div><div class="g-score">⭐ ${score*20} Poin</div></div>
+      <div class="g-progress"><div class="g-progress-fill" style="width:${(cur/qs.length)*100}%"></div></div>
+      <div class="fb-sentence">${parts[0]}<span class="fb-blank" id="fb-blank">___</span>${parts[1]||''}</div>
+      <div class="g-options" id="fb-opts">
+        ${q.opts.map((o,i)=>`<button class="g-opt" onclick="fbAnswer(${i})">${o}</button>`).join('')}
+      </div>
+      <div class="g-feedback" id="fb-fb"></div>
+      <div style="color:var(--gray);font-size:.8rem;text-align:center;margin-bottom:.5rem" id="fb-hint"></div>
+      <button class="g-next" id="fb-next" onclick="fbNext()">Lanjut →</button>`;
+    answered=false;
+  }
+
+  window.fbAnswer=function(idx){
+    if(answered)return;answered=true;
+    const q=qs[cur];
+    const btns=document.querySelectorAll('.g-opt');
+    const blank=document.getElementById('fb-blank');
+    blank.textContent=q.opts[idx];
+    if(idx===q.ans){
+      btns[idx].classList.add('correct');
+      document.getElementById('fb-fb').textContent='✅ Benar!';
+      document.getElementById('fb-fb').style.color='var(--lime)';
+      score++;
+    } else {
+      btns[idx].classList.add('wrong');btns[q.ans].classList.add('correct');
+      document.getElementById('fb-fb').textContent='❌ Kurang tepat!';
+      document.getElementById('fb-fb').style.color='var(--rose)';
+      document.getElementById('fb-hint').textContent='💡 '+q.hint;
+    }
+    btns.forEach(b=>b.disabled=true);
+    document.getElementById('fb-next').style.display='block';
+  };
+  window.fbNext=function(){
+    cur++;
+    if(cur<qs.length)render();
+    else{const r=getResultEmoji(score/qs.length);body.innerHTML=resultHTML(r.e,r.t,r.d,`${score}/${qs.length} Benar`,"initFillBlank(document.getElementById('modal-body'))");}
+  };
+  render();
+}
+
+// ══════════════════════════════════
+// 3. LISTEN & TYPE
+// ══════════════════════════════════
+function initListenType(body){
+  let cur=0,score=0;
+  const qs=listenTypeData.sort(()=>Math.random()-.5);
+
+  function speak(word){
+    if('speechSynthesis' in window){
+      window.speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(word);
+      u.lang='en-US';u.rate=0.8;
+      window.speechSynthesis.speak(u);
+    }
+  }
+
+  function render(){
+    const q=qs[cur];
+    body.innerHTML=`
+      <div class="g-toprow"><div class="g-qnum">Soal ${cur+1}/${qs.length}</div><div class="g-score">⭐ ${score*30} Poin</div></div>
+      <div class="g-progress"><div class="g-progress-fill" style="width:${(cur/qs.length)*100}%"></div></div>
+      <div style="text-align:center;margin-bottom:.8rem">
+        <div style="font-size:3rem">${q.emoji}</div>
+        <div style="color:var(--gray);font-size:.9rem;margin-top:.3rem">💡 ${q.hint}</div>
+      </div>
+      <button class="lt-audio-btn" onclick="ltSpeak()">🔊 Klik untuk Dengar Pengucapan</button>
+      <div style="color:var(--gray);font-size:.82rem;text-align:center;margin-bottom:.8rem">Setelah mendengar, ketik kata dalam bahasa Inggris:</div>
+      <input class="lt-input" id="lt-inp" type="text" placeholder="Ketik kata di sini..." autocomplete="off" />
+      <button class="lt-submit" onclick="ltCheck()">✓ Cek Jawaban</button>
+      <div class="g-feedback" id="lt-fb" style="margin-top:.8rem"></div>
+      <button class="g-next" id="lt-next" onclick="ltNext()">Lanjut →</button>`;
+    document.getElementById('lt-inp').addEventListener('keydown',e=>{if(e.key==='Enter')ltCheck();});
+    setTimeout(()=>speak(q.word),300);
+  }
+
+  window.ltSpeak=function(){ speak(qs[cur].word); };
+  window.ltCheck=function(){
+    const inp=document.getElementById('lt-inp');
+    if(inp.disabled)return;
+    const val=inp.value.trim();
+    if(!val)return;
+    const correct=qs[cur].word;
+    const fb=document.getElementById('lt-fb');
+    inp.disabled=true;
+    if(val.toLowerCase()===correct.toLowerCase()){
+      fb.textContent=`✅ Benar! Kata yang tepat: "${correct}"`;fb.style.color='var(--lime)';score++;
+    } else {
+      fb.textContent=`❌ Kurang tepat. Jawaban benar: "${correct}"`;fb.style.color='var(--rose)';
+    }
+    document.getElementById('lt-next').style.display='block';
+  };
+  window.ltNext=function(){
+    cur++;
+    if(cur<qs.length)render();
+    else{const r=getResultEmoji(score/qs.length);body.innerHTML=resultHTML(r.e,r.t,r.d,`${score}/${qs.length} Benar`,"initListenType(document.getElementById('modal-body'))");}
+  };
+  render();
+}
+
+// ══════════════════════════════════
+// 4. STORY BUILDER
+// ══════════════════════════════════
+function initStoryBuilder(body){
+  let cur=0,score=0;
+  const qs=storyBuilderData.sort(()=>Math.random()-.5);
+  let placed=[];
+
+  function render(){
+    const q=qs[cur];
+    const shuffled=[...q.words].sort(()=>Math.random()-.5);
+    placed=[];
+    body.innerHTML=`
+      <div class="g-toprow"><div class="g-qnum">Soal ${cur+1}/${qs.length}</div><div class="g-score">⭐ ${score*50} Poin</div></div>
+      <div class="g-progress"><div class="g-progress-fill" style="width:${(cur/qs.length)*100}%"></div></div>
+      <div class="sb-instructions">Susun kata-kata berikut menjadi kalimat yang benar:</div>
+      <div style="font-size:.78rem;color:var(--gray);text-align:center;margin-bottom:.5rem">Klik kata untuk menempatkan, klik kata di kotak untuk mengembalikan</div>
+      <div style="font-size:.78rem;font-weight:800;color:var(--teal);margin-bottom:.3rem">Kalimat kamu:</div>
+      <div class="sb-drop-zone" id="sb-drop"></div>
+      <div style="font-size:.78rem;font-weight:800;color:var(--gray);margin-bottom:.3rem">Kata tersedia:</div>
+      <div class="sb-words" id="sb-words">
+        ${shuffled.map((w,i)=>`<span class="sb-word" id="sbw-${i}" onclick="sbPlace(${i},'${w}')">${w}</span>`).join('')}
+      </div>
+      <div class="g-feedback" id="sb-fb"></div>
+      <button class="sb-check" onclick="sbCheck()">✓ Cek Kalimat</button>`;
+  }
+
+  window.sbPlace=function(idx,word){
+    const el=document.getElementById(`sbw-${idx}`);
+    if(el.classList.contains('used'))return;
+    el.classList.add('used');
+    placed.push({idx,word});
+    const drop=document.getElementById('sb-drop');
+    const span=document.createElement('span');
+    span.className='sb-placed';span.textContent=word;
+    span.onclick=function(){
+      placed=placed.filter(p=>p.idx!==idx);
+      el.classList.remove('used');
+      span.remove();
+    };
+    drop.appendChild(span);
+  };
+
+  window.sbCheck=function(){
+    const result=placed.map(p=>p.word).join(' ');
+    const q=qs[cur];
+    const fb=document.getElementById('sb-fb');
+    if(result.toLowerCase()===q.correct.toLowerCase()){
+      fb.textContent='✅ Benar! Kalimat sempurna!';fb.style.color='var(--lime)';score++;
+      setTimeout(()=>sbNext(),1200);
+    } else if(!result){
+      fb.textContent='⚠️ Susun kata dulu ya!';fb.style.color='var(--amber)';
+    } else {
+      fb.textContent=`❌ Belum tepat. Jawaban: "${q.correct}"`;fb.style.color='var(--rose)';
+      setTimeout(()=>sbNext(),2000);
+    }
+  };
+
+  function sbNext(){
+    cur++;
+    if(cur<qs.length)render();
+    else{const r=getResultEmoji(score/qs.length);body.innerHTML=resultHTML(r.e,r.t,r.d,`${score}/${qs.length} Benar`,"initStoryBuilder(document.getElementById('modal-body'))");}
+  }
+  render();
+}
+
+// ══════════════════════════════════
+// 5. SPEED QUIZ
+// ══════════════════════════════════
+function initSpeedQuiz(body){
+  body.innerHTML=`
+    <div style="text-align:center;padding:1rem 0">
+      <div style="font-size:3rem;margin-bottom:.8rem">⚡</div>
+      <h2 style="font-family:'Fredoka One',cursive;font-size:1.5rem;margin-bottom:.5rem">Speed Quiz!</h2>
+      <p style="color:var(--gray);font-size:.9rem;margin-bottom:1.5rem">Jawab sebanyak mungkin dalam <strong style="color:var(--rose)">60 detik</strong>!<br/>Setiap jawaban benar = 10 poin.</p>
+      <button class="sq-start" onclick="sqStart()">🚀 Mulai!</button>
+    </div>`;
+
+  window.sqStart=function(){
+    let timeLeft=60,score=0,cur=0;
+    const shuffled=[...speedQuizData].sort(()=>Math.random()-.5);
+    if(window._sqInterval)clearInterval(window._sqInterval);
+
+    function renderQ(){
+      if(cur>=shuffled.length)cur=0;
+      const q=shuffled[cur];
+      body.innerHTML=`
+        <div class="sq-timer ${timeLeft<=10?'warning':''}" id="sq-timer">${timeLeft}s</div>
+        <div class="sq-correct">✅ Benar: ${score/10} soal</div>
+        <div class="g-progress"><div class="g-progress-fill" style="width:${(60-timeLeft)/60*100}%"></div></div>
+        <div class="g-question">${q.q}</div>
+        <div class="g-options">
+          ${q.opts.map((o,i)=>`<button class="g-opt" onclick="sqAnswer(${i})">${o}</button>`).join('')}
+        </div>`;
+    }
+
+    window.sqAnswer=function(idx){
+      const q=shuffled[cur];
+      const btns=document.querySelectorAll('.g-opt');
+      if(idx===q.ans){score+=10;btns[idx].classList.add('correct');}
+      else{btns[idx].classList.add('wrong');btns[q.ans].classList.add('correct');}
+      btns.forEach(b=>b.disabled=true);
+      setTimeout(()=>{cur++;renderQ();},400);
+    };
+
+    window._sqInterval=setInterval(()=>{
+      timeLeft--;
+      const t=document.getElementById('sq-timer');
+      if(t){t.textContent=timeLeft+'s';if(timeLeft<=10)t.classList.add('warning');}
+      if(timeLeft<=0){
+        clearInterval(window._sqInterval);
+        const r=getResultEmoji(Math.min(score/100,1));
+        body.innerHTML=resultHTML(r.e,r.t,r.d,`${score} Poin`,"initSpeedQuiz(document.getElementById('modal-body'))");
+      }
+    },1000);
+    renderQ();
+  };
+}
+
+// ══════════════════════════════════
+// 6. CONVERSATION SIM
+// ══════════════════════════════════
+function initConversation(body){
+  let step=0,score=0;
+  const chat=[];
+
+  function render(){
+    const s=convData[step];
+    chat.push({type:'bot',text:s.bot});
+    body.innerHTML=`
+      <div class="cv-score-row">
+        <div style="font-size:.8rem;color:var(--gray);font-weight:800">💬 Percakapan Interaktif</div>
+        <div class="g-score">⭐ ${score} Poin</div>
+      </div>
+      <div class="g-progress"><div class="g-progress-fill" style="width:${(step/convData.length)*100}%"></div></div>
+      <div class="cv-chat" id="cv-chat">
+        ${chat.map(m=>`<div class="cv-msg ${m.type}">${m.text}</div>`).join('')}
+      </div>
+      <div style="font-size:.78rem;color:var(--gray);text-align:center;margin-bottom:.7rem">Pilih respons terbaikmu:</div>
+      <div class="cv-options">
+        ${s.choices.map((c,i)=>`<button class="cv-choice" onclick="cvChoose(${i})">${c.text}</button>`).join('')}
+      </div>`;
+    const chatEl=document.getElementById('cv-chat');
+    chatEl.scrollTop=chatEl.scrollHeight;
+  }
+
+  window.cvChoose=function(idx){
+    const s=convData[step];
+    const choice=s.choices[idx];
+    chat.push({type:'user',text:choice.text});
+    score+=choice.score*10;
+    step++;
+    if(step<convData.length){
+      chat.push({type:'bot',text:choice.reply});
+      render();
+      step; // already incremented
+      // re-render with new bot message
+      const nextS=convData[step];
+      chat.pop(); // remove reply we added
+      chat.push({type:'bot',text:choice.reply});
+      body.innerHTML=`
+        <div class="cv-score-row">
+          <div style="font-size:.8rem;color:var(--gray);font-weight:800">💬 Percakapan Interaktif</div>
+          <div class="g-score">⭐ ${score} Poin</div>
+        </div>
+        <div class="g-progress"><div class="g-progress-fill" style="width:${(step/convData.length)*100}%"></div></div>
+        <div class="cv-chat" id="cv-chat">
+          ${chat.map(m=>`<div class="cv-msg ${m.type}">${m.text}</div>`).join('')}
+        </div>
+        <div style="font-size:.78rem;color:var(--gray);text-align:center;margin-bottom:.7rem">Pilih respons terbaikmu:</div>
+        <div class="cv-options">
+          ${nextS.choices.map((c,i)=>`<button class="cv-choice" onclick="cvChoose(${i})">${c.text}</button>`).join('')}
+        </div>`;
+      document.getElementById('cv-chat').scrollTop=9999;
+    } else {
+      chat.push({type:'bot',text:choice.reply});
+      const maxScore=convData.length*3*10;
+      const r=getResultEmoji(score/maxScore);
+      body.innerHTML=`
+        <div class="cv-chat" style="max-height:200px;margin-bottom:1rem">
+          ${chat.map(m=>`<div class="cv-msg ${m.type}">${m.text}</div>`).join('')}
+        </div>
+        ${resultHTML(r.e,r.t,r.d,`${score} Poin`,"initConversation(document.getElementById('modal-body'))")}`;
+    }
+  };
+  render();
+}
+</script>
+</body>
+</html>
